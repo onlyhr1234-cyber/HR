@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">HR</string>
+    <string name="auth_hero_title">HR</string>
+    <string name="auth_hero_subtitle">Vertical reels. Instant templates. Private DMs.</string>
+    <string name="auth_sign_in_google">Continue with Gmail</string>
+    <string name="auth_signing_in">Signing in…</string>
+    <string name="auth_privacy_note">Secured with Google Sign-In &amp; Cloud Firestore</string>
+    <string name="nav_feed">Feed</string>
+    <string name="nav_create">Create</string>
+    <string name="nav_messages">Messages</string>
+    <string name="nav_profile">Profile</string>
+    <string name="feed_tab_all">For You</string>
+    <string name="feed_tab_templates">Templates</string>
+    <string name="feed_empty_title">Your Stage Awaits</string>
+    <string name="feed_empty_subtitle">Pick a studio template or upload a clip to launch the HR vertical feed.</string>
+    <string name="feed_empty_cta">Create First Reel</string>
+    <string name="create_title">Studio</string>
+    <string name="create_publish">Publish Reel</string>
+    <string name="create_pick_video">Pick Device Video</string>
+    <string name="messages_title">Direct Messages</string>
+    <string name="messages_new_chat">New Chat</string>
+    <string name="messages_empty_title">No Conversations Yet</string>
+    <string name="messages_empty_subtitle">Start a private real-time chat with any HR creator.</string>
+    <string name="profile_edit">Edit Profile</string>
+    <string name="profile_sign_out">Sign Out</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "HR",
+  "description": "Short-video social platform with a vertical swipeable feed, Google sign-in, customizable profiles, template-based video posting, and real-time direct messaging.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,150 @@
+{
+  "entities": {
+    "PrivateUser": {
+      "title": "PrivateUser",
+      "description": "Private user account record storing PII such as email.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "email": { "type": "string", "format": "email", "description": "User Gmail address." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "email", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public social creator profile without PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID." },
+        "username": { "type": "string", "description": "Unique-style handle (3-30 chars)." },
+        "displayName": { "type": "string", "description": "Creator display name." },
+        "bio": { "type": "string", "description": "Short creator bio." },
+        "avatarData": { "type": "string", "description": "Optional base64-encoded compressed profile image data URI." },
+        "avatarPreset": { "type": "string", "description": "Preset avatar gradient identifier." },
+        "visibility": { "type": "string", "enum": ["public"], "description": "Public discoverability flag." },
+        "followersCount": { "type": "integer", "description": "Follower count." },
+        "followingCount": { "type": "integer", "description": "Following count." },
+        "postsCount": { "type": "integer", "description": "Published reel count." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "username", "displayName", "bio", "avatarPreset", "visibility", "followersCount", "followingCount", "postsCount", "createdAt", "updatedAt"]
+    },
+    "VideoPost": {
+      "title": "VideoPost",
+      "description": "Short-form vertical video post with template metadata.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "description": "Firebase Auth UID of the creator." },
+        "authorUsername": { "type": "string", "description": "Creator handle snapshot." },
+        "authorDisplayName": { "type": "string", "description": "Creator display name snapshot." },
+        "authorAvatarPreset": { "type": "string", "description": "Creator avatar preset snapshot." },
+        "authorAvatarData": { "type": "string", "description": "Optional creator avatar data snapshot." },
+        "caption": { "type": "string", "description": "Video caption (1-280 chars)." },
+        "templateId": { "type": "string", "enum": ["neon_pulse", "cinema_frame", "beat_drop", "minimal_editorial", "vlogger_split", "raw_clip"], "description": "Selected HR video template." },
+        "templateTitle": { "type": "string", "description": "Human-readable template title." },
+        "headlineOverlay": { "type": "string", "description": "On-screen template headline text." },
+        "accentColorHex": { "type": "string", "description": "Accent hex color for template framing." },
+        "videoUrl": { "type": "string", "description": "Optional remote or content video URI." },
+        "localVideoPath": { "type": "string", "description": "Optional app-local video file path." },
+        "posterPreset": { "type": "string", "enum": ["cinematic", "kinetic", "editorial", "custom"], "description": "Visual poster preset." },
+        "soundtrackTitle": { "type": "string", "description": "Template soundtrack mood label." },
+        "durationSec": { "type": "integer", "description": "Clip duration in seconds (1-180)." },
+        "visibility": { "type": "string", "enum": ["public"], "description": "Feed visibility." },
+        "likesCount": { "type": "integer", "description": "Total like count." },
+        "commentsCount": { "type": "integer", "description": "Total comment count." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["authorId", "authorUsername", "authorDisplayName", "authorAvatarPreset", "caption", "templateId", "templateTitle", "headlineOverlay", "accentColorHex", "posterPreset", "soundtrackTitle", "durationSec", "visibility", "likesCount", "commentsCount", "createdAt", "updatedAt"]
+    },
+    "VideoLike": {
+      "title": "VideoLike",
+      "description": "Per-user like marker on a video.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Liker Firebase Auth UID." },
+        "videoId": { "type": "string", "description": "Parent video ID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "videoId", "createdAt"]
+    },
+    "VideoComment": {
+      "title": "VideoComment",
+      "description": "Comment on a video post.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string", "description": "Parent video ID." },
+        "authorId": { "type": "string", "description": "Commenter Firebase Auth UID." },
+        "authorUsername": { "type": "string", "description": "Commenter handle." },
+        "authorAvatarPreset": { "type": "string", "description": "Commenter avatar preset." },
+        "text": { "type": "string", "description": "Comment text (1-300 chars)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["videoId", "authorId", "authorUsername", "authorAvatarPreset", "text", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Private 1-to-1 direct messaging thread between two users.",
+      "type": "object",
+      "properties": {
+        "participantIds": { "type": "array", "description": "Exactly 2 participant UIDs." },
+        "participantNames": { "type": "object", "description": "Map of UID to display name." },
+        "participantUsernames": { "type": "object", "description": "Map of UID to username." },
+        "lastMessageText": { "type": "string", "description": "Latest message preview." },
+        "lastMessageSenderId": { "type": "string", "description": "Sender UID of latest message." },
+        "lastMessageAt": { "type": "string", "format": "date-time", "description": "Server timestamp of latest message." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["participantIds", "participantNames", "participantUsernames", "lastMessageText", "lastMessageSenderId", "lastMessageAt", "createdAt", "updatedAt"]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Individual message in a private conversation.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string", "description": "Parent conversation ID." },
+        "senderId": { "type": "string", "description": "Sender Firebase Auth UID." },
+        "participantIds": { "type": "array", "description": "Denormalized list of participant UIDs." },
+        "text": { "type": "string", "description": "Message body (1-1000 chars)." },
+        "sharedVideoId": { "type": "string", "description": "Optional shared video ID." },
+        "sharedVideoCaption": { "type": "string", "description": "Optional shared video caption." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["conversationId", "senderId", "participantIds", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PrivateUser" },
+      "description": "Private user account record isolated per user."
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public social profiles for creator attribution and DM user discovery."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoPost" },
+      "description": "Short-video posts for the vertical swipeable feed."
+    },
+    "/users/{userId}/liked_videos/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoLike" },
+      "description": "Per-user liked video markers for instant feed heart state."
+    },
+    "/videos/{videoId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/VideoComment" },
+      "description": "Comments on a video."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Private direct message conversation metadata."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DirectMessage" },
+      "description": "Real-time direct messages inside a conversation."
+    }
+  }
+}
